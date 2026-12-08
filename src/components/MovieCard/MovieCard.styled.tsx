@@ -6,6 +6,7 @@ interface IProps {
 }
 
 export const CardDescription = styled.div`
+    --card-accent-text: ${(props: IProps) => props.themeStyle === 'light' ? '#903800' : '#482000'};
     background-color: ${(props: IProps) => props.themeStyle === 'light' ? 'transparent' : '#95949A'};
 `;   
 
@@ -13,11 +14,11 @@ export const MovieReleaseDelimeter = styled.span`
     background-color: ${(props: IProps) => props.themeStyle === 'light' ? '#FF6B01' : '#C55206'};
 `;
 export const MovieRelease = styled.span`
-    color: ${(props: IProps) => props.themeStyle === 'light' ? '#FF6B01' : '#C55206'};
+    color: var(--card-accent-text);
 `;
 export const MovieRating = styled.span`
-    // background-color: ${(props: IProps) => props.themeStyle === 'light' ? '#FF6B01' : '#C55206'};
+    color: #211b24;
 `;
 export const MovieGenres = styled.span`
-    color: ${(props: IProps) => props.themeStyle === 'light' ? '#FF6B01' : '#C55206'};
+    color: var(--card-accent-text);
 `;

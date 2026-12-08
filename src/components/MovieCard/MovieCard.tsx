@@ -17,20 +17,20 @@ export const MovieCard = ({poster, title, genre, releaseDate, vote_average}: IPr
                     src={poster} 
                     loading={'lazy'} 
                     alt={`${title ? title : 'movie'}-poster`}
-                    className="block w-full h-auto group-hover:scale-110 transition-transform duration-300"
+                    className="block w-full aspect-[2/3] object-cover group-hover:scale-110 transition-transform duration-300"
                 /> 
             </div>
             
-            <CardDescription themeStyle={status} className="h-[55px] flex flex-col items-left justify-between pt-2.5 bg-transparent">
+            <CardDescription themeStyle={status} className="min-h-[55px] flex flex-col items-left justify-between pt-2.5 bg-transparent">
 
                 <h4 className="uppercase text-start">{title}</h4>
 
                 <div className="font-medium text-xs flex items-end justify-start">
 
-                    <MovieGenres className="text-start" themeStyle={status}>{genre}</MovieGenres>
+                    <MovieGenres className="text-start">{genre}</MovieGenres>
                     <MovieReleaseDelimeter className="content-none w-px h-4 block ml-1.5" themeStyle={status}/>
-                    <MovieRelease className="ml-1.5 relative" themeStyle={status}>{releaseDate}</MovieRelease>
-                    <MovieRating className="ml-2.5 vote-mark" themeStyle={status}>{vote_average}</MovieRating>
+                    <MovieRelease className="ml-1.5 relative">{releaseDate}</MovieRelease>
+                    <MovieRating className="ml-2.5 vote-mark">{vote_average}</MovieRating>
 
                 </div>
             </CardDescription>

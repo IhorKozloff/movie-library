@@ -11,7 +11,7 @@ interface IThemeSlice {
 }
 
 const initialState: IThemeSlice = {
-    theme: 'light',
+    theme: 'dark',
     pageStatus: 'home',
 };
 
