@@ -1,14 +1,12 @@
-import React from 'react';
-import { MovieCard } from 'components';
-import { MovieGrid, MovieListItem } from 'components/MovieList/MovieListComponent.styled';
-import { Link } from 'react-router-dom';
-import { releaseDateConverter, genreСonverter, posterGuard, voteConverter } from 'Utils';
+import { MovieCard } from '../MovieCard/MovieCard';
+import { CardLink } from '../MovieCard/MovieCard.styled';
+import { MovieGrid, MovieListItem } from './MovieListComponent.styled';
+import { releaseDateConverter, genreСonverter, posterGuard } from 'Utils';
 import { useAppSelector } from 'store';
 import { CustomTopMovie } from 'Interfaces';
 
 interface IProps {
     data: CustomTopMovie[];
-    
     state: {
         from: {
             hash: string;
@@ -17,41 +15,30 @@ interface IProps {
             search: string;
             state?: any;
         };
-    }
+    };
 }
-export const MovieListComponent = ({data, state}:IProps) => {
 
-    const status  = useAppSelector((state) => state.userTheme.theme);
+export const MovieListComponent = ({ data, state }: IProps) => {
+    const theme = useAppSelector((store) => store.userTheme.theme);
 
     return (
         <MovieGrid className="movie-grid mb-10">
-            {data.map(({poster_path, title, genre_ids, release_date, vote_average, id}) => {
-                return (
-
-                    <MovieListItem  
-                        key={id} 
-                        themeStyle={status}
-                        className="group cursor-pointer hover:drop-shadow-md"
-                    >
-                        <Link 
-                            to={`/movies/${id}`} 
-                            state={state}
-                            className="no-underline text-black block"
-                        >
-                            <MovieCard 
-                                poster={posterGuard(poster_path, 'small')} 
-                                title={title} 
-                                genre={genreСonverter(genre_ids)} 
-                                releaseDate={release_date ? releaseDateConverter(release_date) : 'release date unknown'} 
-                                vote_average={voteConverter(vote_average)} 
-                            />
-                        </Link>
-                    
-                    </MovieListItem>
-                    
-                );
-            })}
+            {data.map(({ poster_path, title, genre_ids, release_date, vote_average, id }) => (
+                <MovieListItem key={id}>
+                    <CardLink to={`/movies/${id}`} state={state} data-theme={theme}>
+                        <MovieCard
+                            poster={posterGuard(poster_path, 'small', 'w780')}
+                            posterSrcSet={poster_path
+                                ? `${posterGuard(poster_path, 'small', 'w500')} 500w, ${posterGuard(poster_path, 'small', 'w780')} 780w`
+                                : undefined}
+                            title={title}
+                            genre={genreСonverter(genre_ids)}
+                            releaseYear={release_date ? releaseDateConverter(release_date) : 'N/A'}
+                            voteAverage={vote_average}
+                        />
+                    </CardLink>
+                </MovieListItem>
+            ))}
         </MovieGrid>
     );
 };
-//poster_path !== null ? `https://image.tmdb.org/t/p/original${poster_path}` : `${onNoPoster}`
