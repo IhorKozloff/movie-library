@@ -1,22 +1,10 @@
-import { NavigationLink } from 'components/Header/Navigation/Navigation.styled';
+import { NavigationLink } from './Navigation.styled';
 
-export const Navigation = () => {
-    return (
-        <>
-            <ul 
-                className="
-                    navigation-links-list flex justify-center gap-2.5
-                    mobile:gap-10
-                    [&_li]:text-white
-                ">
-                <li>
-                    <NavigationLink to="/">home</NavigationLink>
-                </li>
-
-                <li>
-                    <NavigationLink to="/library">my library</NavigationLink>
-                </li>
-            </ul>
-        </>
-    );
-};
+export const Navigation = () => (
+    <nav aria-label="Main navigation">
+        <ul className="flex items-center gap-5">
+            <li><NavigationLink to="/" end>Home</NavigationLink></li>
+            <li><NavigationLink to="/library">My Library</NavigationLink></li>
+        </ul>
+    </nav>
+);

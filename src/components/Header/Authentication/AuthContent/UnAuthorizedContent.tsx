@@ -1,5 +1,4 @@
 import { AuthBtn, EntriesAndLogOutWrapper, AuthBtnList } from '../Authentication.styled';
-import { IconSVG } from 'Utils';
 import { ModalWindow, LoginForm, RegisterForm } from 'components';
 import { useState, useEffect } from 'react';
 import { UserLoginData, UserRegisterData } from 'Interfaces/authApiInterfaces';
@@ -135,12 +134,10 @@ export const UnAuthorizedContent = () => {
             }
             <AuthBtnList className="auth-btn__list">
                 <li className="auth-btn__item">
-                    <IconSVG className="auth-btn__item-icon" id={'icon-login'}/>
-                    <AuthBtn className="auth-btn__item-button" type="button" name="login" onClick={() => openAuthForm('login')}>login</AuthBtn>
+                    <AuthBtn className="auth-btn__item-button" type="button" name="login" onClick={() => openAuthForm('login')}>Login</AuthBtn>
                 </li>
                 <li className="auth-btn__item">
-                    <IconSVG className="auth-btn__item-icon" id={'icon-register'}/>
-                    <AuthBtn className="auth-btn__item-button" type="button" name="register" onClick={() => openAuthForm('register')}>register</AuthBtn>
+                    <AuthBtn className="auth-btn__item-button" type="button" name="register" onClick={() => openAuthForm('register')}>Register</AuthBtn>
                 </li>
             </AuthBtnList>
 

@@ -11,15 +11,14 @@ export const ThemeSwitcher = () => {
         dispatch(setTheme(themeOption));
     };
 
-    const themeBtnClassnames = 'flex-center-center bg-inherit border-0 cursor-pointer active:scale-90 hover:[&_svg]:fill-yellow';
     return(
         <div className="theme-switcher flex">
-            {status === 'light' && <button className={`theme-switcher__button ${themeBtnClassnames}`} type="button" name="setLightTheme" onClick={() => setThemeHandler('dark')}>
-                <IconSVG className="theme-switcher__icon" id={'icon-light-theme'}/>
+            {status === 'light' && <button className="theme-switcher__button" type="button" name="setLightTheme" aria-label="Switch to dark theme" onClick={() => setThemeHandler('dark')}>
+                <IconSVG className="theme-switcher__icon" id={'icon-light-theme'} aria-hidden="true"/>
             </button>}
             
-            {status === 'dark' && <button className={`theme-switcher__button ${themeBtnClassnames}`} type="button" name="setDarkTheme" onClick={() => setThemeHandler('light')}>
-                <IconSVG className="theme-switcher__icon" id={'icon-dark-theme'}/>
+            {status === 'dark' && <button className="theme-switcher__button" type="button" name="setDarkTheme" aria-label="Switch to light theme" onClick={() => setThemeHandler('light')}>
+                <IconSVG className="theme-switcher__icon" id={'icon-dark-theme'} aria-hidden="true"/>
             </button>}
         </div>
 

@@ -2,22 +2,26 @@ import styled from '@emotion/styled';
 import { NavLink } from 'react-router-dom';
 
 export const NavigationLink = styled(NavLink)`
-    color: inherit;
-    font-size: 12px;
-    line-height: 1.16;
-    font-weight: 500;
-    text-transform: uppercase;
     position: relative;
+    display: block;
+    padding: 9px 2px;
+    color: var(--header-text);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
     text-decoration: none;
-    &.active {
-        &::after {
-            content: '';
-            width: 100%;
-            height: 3px;
-            background-color: #FF6B08;
-            position: absolute;
-            bottom: 0;
-            left: 0;
-        }
+    transition: color var(--header-motion);
+
+    &:hover, &.active {
+        color: var(--header-accent);
+    }
+
+    &.active::after {
+        content: '';
+        position: absolute;
+        inset: auto 2px 2px;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
     }
 `;
