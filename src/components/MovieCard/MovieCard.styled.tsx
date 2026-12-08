@@ -12,11 +12,23 @@ export const CardLink = styled(Link)`
 
     &[data-theme='light'] {
         --card-background: #ffffff;
-        --card-border: #e2dfeb;
-        --card-text: #242333;
-        --card-muted: #777486;
+        --card-description-background: #E8E2DA;
+        --card-border: #D4CCC1;
+        --card-text: #20232C;
+        --card-muted: #655E55;
         --card-rating: #c47c20;
-        --card-shadow: 0 6px 20px rgba(36, 35, 51, 0.08);
+        --card-shadow: 0 5px 18px rgba(45, 37, 31, 0.10);
+        transition: box-shadow 250ms ease;
+
+        @media (hover: hover) {
+            &:hover {
+                --card-shadow: 0 8px 24px rgba(45, 37, 31, 0.16);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
     }
 
     display: flex;
@@ -72,6 +84,7 @@ export const CardDescription = styled.div`
     flex-direction: column;
     gap: 6px;
     padding: 16px;
+    background-color: var(--card-description-background, transparent);
 `;
 
 export const MovieTitle = styled.h3`
