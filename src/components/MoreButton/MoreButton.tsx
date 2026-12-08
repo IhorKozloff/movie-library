@@ -13,9 +13,9 @@ export const MoreButton = ({children, onMoreBtnCLick}: IProps) => {
             onClick={onMoreBtnCLick}
             className="
                     w-36 h-11 font-bold border-0 rounded-md cursor-pointer 
-                    uppercase text-gray-500 relative group overflow-hidden
-                    hover:bg-customOrange 
-                    hover:text-white
+                    uppercase relative group overflow-hidden
+                    bg-[var(--gold-button-background)] text-[color:var(--gold-button-text)]
+                    hover:bg-[var(--gold-button-hover)]
                     hover:-translate-y-0.5 
                     hover:shadow-lg
                     hover:shadow-gray-800/50

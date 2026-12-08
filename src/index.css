@@ -10,6 +10,9 @@
   --cinema-background: #10090d;
   --waves-background: #f5f6fb;
   --theme-transition: 350ms;
+  --gold-button-background: #e5a56a;
+  --gold-button-hover: #f0bb8b;
+  --gold-button-text: #24151a;
 }
 
 #root {

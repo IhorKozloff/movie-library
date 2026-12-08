@@ -49,7 +49,7 @@ export const SearchSubmit = styled.button`
     border: 0;
     border-radius: 7px;
     background: var(--header-accent);
-    color: #24151a;
+    color: var(--gold-button-text);
     font: inherit;
     font-size: 14px;
     font-weight: 700;
@@ -57,11 +57,11 @@ export const SearchSubmit = styled.button`
     transition: background-color var(--header-motion);
 
     &:hover {
-        background: #f0bb8b;
+        background: var(--gold-button-hover);
     }
 
     &:focus-visible {
         outline-offset: -4px;
-        outline-color: #24151a;
+        outline-color: var(--gold-button-text);
     }
 `;

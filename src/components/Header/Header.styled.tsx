@@ -3,7 +3,7 @@ import { Link, NavLink } from 'react-router-dom';
 
 export const HeaderSection = styled.header`
     --header-text: #fcf6f1;
-    --header-accent: #E5A56A;
+    --header-accent: var(--gold-button-background);
     --header-muted-gold: #d8b198;
     --header-motion: 250ms ease;
     --header-end: rgba(16, 9, 13, 0.76);
